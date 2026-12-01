@@ -58,7 +58,7 @@
             <a class="button button-dark js-download" href="https://github.com/denuxx/recordai/releases/latest/download/Record-AI.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать для Mac</a>
             <span>Бесплатно</span>
           </div>
-          <p class="requirements">macOS 14+ <span>·</span> Apple Silicon <span>·</span> ≈3 МБ</p>
+          <p class="requirements">macOS 14+ <span>·</span> Apple Silicon <span>·</span> ≈5 МБ</p>
         </div>
       </div>
 
@@ -182,7 +182,7 @@
       <div class="wrap">
         <div class="section-head">
           <div><p class="kicker"><span class="rule"></span>Технология</p><h2 id="tech-heading">Внутри вашего Mac.</h2></div>
-          <p>WhisperKit запускает модель распознавания на Apple Neural Engine. Каждая фраза обрабатывается уже во время диктовки.</p>
+          <p>Whisper на Apple Neural Engine распознаёт каждую фразу уже во время диктовки. Parakeet дописывает последнюю — почти сразу после остановки.</p>
         </div>
         <div class="tech-grid">
           <figure class="processor">
@@ -190,16 +190,17 @@
             <figcaption><span>Микрофон</span><span>Neural Engine</span><span>Курсор</span></figcaption>
           </figure>
           <dl class="specs">
-            <div><dt>Модель</dt><dd lang="en">Whisper large-v3-turbo</dd></div>
+            <div><dt>Модели</dt><dd lang="en">Whisper large-v3-turbo + Parakeet v3</dd></div>
             <div><dt>Языки</dt><dd>Русский и English в одной фразе</dd></div>
-            <div><dt>Текст после остановки</dt><dd>≈1 секунда</dd></div>
+            <div><dt>Текст после остановки</dt><dd>≈0,5 секунды*</dd></div>
             <div><dt>Система</dt><dd>Apple Silicon · macOS 14+</dd></div>
-            <div><dt>Приложение / модель</dt><dd>≈3 МБ / ≈1,6 ГБ</dd></div>
+            <div><dt>Приложение / модели</dt><dd>≈5 МБ / ≈2,1 ГБ</dd></div>
+            <div><dt>* Условия</dt><dd>MacBook Pro M1 Pro, без GPT</dd></div>
           </dl>
         </div>
         <div class="privacy" id="privacy">
           <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
-          <div><h3>Голос остаётся у вас.</h3><p>Аудио обрабатывается в памяти Mac. Приложение его не сохраняет и никуда не отправляет. Тексты диктовок хранятся на устройстве семь дней и удаляются автоматически. Интернет нужен один раз — для загрузки модели. Исправление через GPT по желанию: только текст и только если вы его включили.</p></div>
+          <div><h3>Голос остаётся у вас.</h3><p>Аудио обрабатывается в памяти Mac. Приложение его не сохраняет и никуда не отправляет. Тексты диктовок хранятся на устройстве семь дней и удаляются автоматически. Интернет нужен один раз — для загрузки моделей. Исправление через GPT по желанию: только текст и только если вы его включили.</p></div>
         </div>
       </div>
     </section>
@@ -210,7 +211,7 @@
         <h2 id="install-heading">На ваш Mac.</h2>
         <p>Бесплатно. Без аккаунта и подписки.</p>
         <a class="button button-dark js-download" href="https://github.com/denuxx/recordai/releases/latest/download/Record-AI.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать для Mac</a>
-        <div class="requirements"><span id="version">Версия 1.1.1</span> · ≈3 МБ</div>
+        <div class="requirements"><span id="version">Версия 1.1.2</span> · ≈5 МБ</div>
       </div>
       <div>
         <ol class="steps">
@@ -219,7 +220,7 @@
           <li><h3>Подтвердите первый запуск</h3><p>В «Программах» нажмите на Record AI правой кнопкой и выберите «Открыть». В предупреждении нажмите «Готово». Затем откройте «Системные настройки» → «Конфиденциальность и безопасность» и нажмите «Всё равно открыть».</p>
             <details class="gatekeeper"><summary>Почему macOS просит подтверждение?</summary><p>У приложения нет сертификата разработчика, поэтому Gatekeeper просит подтвердить запуск. Можно также снять атрибут карантина через Терминал.</p><pre><code>xattr -dr com.apple.quarantine "/Applications/Record AI.app"</code></pre></details>
           </li>
-          <li><h3>Разрешите диктовку</h3><p>Дайте доступ к микрофону для записи речи и включите «Универсальный доступ» для вставки текста. При первом запуске загрузится модель объёмом около 1,6 ГБ. Её подготовка может занять до 15 минут.</p></li>
+          <li><h3>Разрешите диктовку</h3><p>Дайте доступ к микрофону для записи речи и включите «Универсальный доступ» для вставки текста. При первом запуске загрузятся модели распознавания — около 2,1 ГБ. Подготовка может занять до 15 минут.</p></li>
         </ol>
       </div>
     </section>
@@ -228,20 +229,20 @@
       <div><p class="kicker"><span class="rule"></span>Справка</p><h2 id="faq-heading">Вопросы.</h2></div>
       <div class="questions">
         <details><summary>Это правда бесплатно?</summary><p>Да. Исходный код закрыт, а само приложение бесплатно. Без подписки, рекламы и ограничений по времени.</p></details>
-        <details><summary>Насколько точно распознаёт?</summary><p>Whisper large-v3-turbo понимает разговорную речь и сленг, расставляет знаки препинания и сохраняет английские термины внутри русской фразы.</p></details>
+        <details><summary>Насколько точно распознаёт?</summary><p>Whisper large-v3-turbo понимает разговорную речь и сленг, расставляет знаки препинания и сохраняет английские термины внутри русской фразы. Конец диктовки для скорости дописывает Parakeet: термины и числа он передаёт менее точно. Если точность важнее, выключите в настройках «Мгновенный результат», и всё сделает Whisper.</p></details>
         <details><summary>Что даёт исправление через GPT?</summary><p>Это необязательная функция, по умолчанию она выключена. GPT исправляет слова, которые модель услышала неверно, а также пунктуацию и регистр. Включается в настройках Record AI: через подписку ChatGPT (нужен Codex CLI, выполните в нём вход через ChatGPT командой <code>codex login</code>) или через ключ API OpenAI. В OpenAI отправляется только распознанный текст, голос остаётся на Mac. Если сеть недоступна или ответ задерживается, вставится обычный локальный текст.</p></details>
         <details><summary>В каких приложениях работает?</summary><p>Везде, где можно поставить текстовый курсор, в том числе в заметках, почте, браузере, редакторе кода или терминале. Текст вставится туда, где стоял курсор в начале диктовки.</p></details>
         <details><summary>Подойдёт ли мой Mac?</summary><p>Нужен Mac на Apple Silicon (M1 или новее) с macOS 14 Sonoma или новее. Mac с процессором Intel не поддерживается.</p></details>
-        <details><summary>Сколько места занимает?</summary><p>Файл приложения весит около 3 МБ. При первом запуске Record AI загрузит модель распознавания — ещё около 1,6 ГБ.</p></details>
+        <details><summary>Сколько места занимает?</summary><p>Файл приложения весит около 5 МБ. При первом запуске Record AI загрузит модели распознавания — ещё около 2,1 ГБ: Whisper (≈1,6 ГБ) и Parakeet (≈0,5 ГБ).</p></details>
         <details><summary>Как поменять горячую клавишу?</summary><p>Откройте Record AI через Spotlight (<kbd>⌘ Space</kbd>). В настройках можно назначить сочетание или одну клавишу, например <kbd>Ё</kbd>.</p></details>
-        <details><summary>Как удалить приложение?</summary><p>Откройте Record AI через Spotlight, нажмите «Выйти из Record AI» и перетащите приложение в корзину. Папку с моделью и историей тоже можно удалить: <code>~/Library/Application Support/RecordAI</code>.</p></details>
+        <details><summary>Как удалить приложение?</summary><p>Откройте Record AI через Spotlight, нажмите «Выйти из Record AI» и перетащите приложение в корзину. Папку с моделями и историей тоже можно удалить: <code>~/Library/Application Support/RecordAI</code>.</p></details>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap footer-inner">
       <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="27" height="27">Record AI</a>
-      <p><a href="https://github.com/openai/whisper" rel="noopener">Whisper от OpenAI</a><span>·</span><a href="https://github.com/argmaxinc/WhisperKit" rel="noopener">WhisperKit от Argmax</a></p>
+      <p><a href="https://github.com/openai/whisper" rel="noopener">Whisper от OpenAI</a><span>·</span><a href="https://github.com/argmaxinc/WhisperKit" rel="noopener">WhisperKit от Argmax</a><span>·</span><a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" rel="noopener">Parakeet TDT v3 от NVIDIA</a><span>·</span><a href="https://creativecommons.org/licenses/by/4.0/deed.ru" rel="noopener">CC BY 4.0</a><span>·</span><a href="https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml" rel="noopener">Core ML от FluidInference</a></p>
     </div>
   </footer>
 </body>
